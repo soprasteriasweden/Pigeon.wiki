@@ -14,7 +14,7 @@ For running tests on mobile devices:
 
 `git clone https://github.com/soprasteriasweden/Pigeon.git`
 
-2. Navigate to project directory in terminal or cmd. Run command:
+2. Navigate to project directory > webdriver-core in terminal or cmd. Run command:
 
 `mvn clean install`
 
@@ -25,9 +25,9 @@ For running tests on mobile devices:
 ```
 <dependencies>
    <dependency>
-      <groupId>se.soprasteria.automatedtesting.webdriver</groupId>
+      <groupId>se.soprasteria</groupId>
       <artifactId>pigeon</artifactId>
-      <version>1.0.0</version>
+      <version>@release.version@</version>
    </dependency>
 </dependencies>
 ```
