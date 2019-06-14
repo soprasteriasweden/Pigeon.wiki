@@ -9,18 +9,21 @@ For running tests on mobile devices:
 * iOS-specific: MacOSX. XCode w/ Command Line Tools
 * Android-specific: Mac OSX or Windows or Linux. Android SDK ≥ 16
 
-## Setting up the project
+## Building the jar
 1. Clone repo from terminal/cmd:
 
 `git clone https://github.com/soprasteriasweden/Pigeon.git`
 
-2. Navigate to project directory > webdriver-core in terminal or cmd. Run command:
+2. Open terminal and navigate to <i>webdriver-core</i> in project directory. 
 
+3. Run command:
 `mvn clean install`
 
-3. Start new maven project in preferred IDE.
+## Setting up the project
 
-4. Add dependency for the pigeon library in pom.xml:
+1. Start new maven project in preferred IDE.
+
+2. Add dependency for the pigeon library in pom.xml:
 
 ```
 <dependencies>
