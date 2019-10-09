@@ -32,7 +32,7 @@ The webdriver configuration tells what driver to use when running the tests. In 
 Add the following after the `</properties>` tag.    
 
     <drivers>
-        <driver id="chrome" type="ChromeDriver" version="74"/>
+        <driver id="chrome" type="ChromeDriver" version="77"/>
     </drivers>
 
 <i>Using ChromeDriver requires that you have Chrome browser installed on your computer. Using ChromeDriver version 74 requires that you are using Chrome browser version 74. 
