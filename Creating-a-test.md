@@ -35,7 +35,7 @@ Add the following after the `</properties>` tag.
         <driver id="chrome" type="ChromeDriver" version="77"/>
     </drivers>
 
-<i>Using ChromeDriver requires that you have Chrome browser installed on your computer. Using ChromeDriver version 74 requires that you are using Chrome browser version 74. 
+<i>Using ChromeDriver requires that you have Chrome browser installed on your computer. Using ChromeDriver version 77 requires that you are using Chrome browser version 77. 
 If you want to use another version of Chrome to run your tests, please [read here](http://chromedriver.chromium.org/downloads) to see which driver version is compatible with which Chrome browser version.</i>
 
 The config.xml file should now look like this:
