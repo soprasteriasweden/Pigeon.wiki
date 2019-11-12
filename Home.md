@@ -37,4 +37,6 @@ For running tests on mobile devices:
 
 If maven project is not automatically imported, do it manually.
 
+## Pigeon diagram
+
 ![Pigeon Diragram](https://raw.githubusercontent.com/soprasteriasweden/Pigeon/master/docs/Pigeon.jpg)
