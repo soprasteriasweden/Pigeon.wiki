@@ -21,21 +21,21 @@ Add the following to the config.xml file:
 
 ```
 <properties>
-    <property name="mainpage.url" value="https://pigeon-apitest.github.io"/>
+    <property name="url.mainpage" value="https://pigeon-apitest.github.io"/>
 </properties>
 ```
 
-The url that we set as the value of the <i>mainpage.url</i> property is the url which the driver will navigate to as we run the tests. 
+The url that we set as the value of the <i>url.mainpage</i> property is the url which the driver will navigate to as we run the tests. 
 
 #### Add a webdriver config
 The webdriver configuration tells what driver to use when running the tests. In this example we´ll use ChromeDriver.
 Add the following after the `</properties>` tag.    
 
     <drivers>
-        <driver id="chrome" type="ChromeDriver" version="77"/>
+        <driver id="chrome" type="ChromeDriver"/>
     </drivers>
 
-<i>Using ChromeDriver requires that you have Chrome browser installed on your computer. Using ChromeDriver version 77 requires that you are using Chrome browser version 77. 
+<i>Using ChromeDriver requires that you have Chrome browser installed on your computer.
 If you want to use another version of Chrome to run your tests, please [read here](http://chromedriver.chromium.org/downloads) to see which driver version is compatible with which Chrome browser version.</i>
 
 The config.xml file should now look like this:
@@ -45,7 +45,7 @@ The config.xml file should now look like this:
             <property name="mainpage.url" value="https://pigeon-apitest.github.io"/>
         </properties>
         <drivers>
-            <driver id="chrome" type="ChromeDriver" version="74"/>
+            <driver id="chrome" type="ChromeDriver"/>
         </drivers>
     </config>
 
@@ -71,19 +71,20 @@ It contains methods and properties that handles the basic configuration for bein
 This is happening because there are methods in the superclass <i>BaseTestCase</i> that needs to be implemented in the subclass <i>BaseTest</i>.
 If you place the marker on the line and push ```alt+enter``` it should automatically implement the following methods for you:
 ```
-@Override
-protected String getConfigFile() {
-    return null;
-}
-    
-@Override
-protected String getDriverConfig() {
-    return null;
-}    
+ @Override
+    protected String getDriverConfigId() {
+        return null;
+    }
 
-@Override
-protected void initPages() {
-}    
+    @Override
+    protected String getConfigFile() {
+        return null;
+    }
+
+    @Override
+    protected void initPages(AutomationDriver driver) {
+
+    }   
 ```
 We now need to modify these methods so that they return the correct values.
 
@@ -96,16 +97,19 @@ protected String getConfigFile() {
 }
 ```
 
-5 . The ```getDriverConfig()``` method should return the <i>id</i> of the driver config that we want to use. It´s defined in the configuration xml file. 
+5 . The ```getDriverConfigId()``` method should return the <i>id</i> of the driver config that we want to use. It´s defined in the configuration xml file. 
 We want to use ChromeDriver to run test in Chrome. In the <i>config.xml</i> file we gave it the id <i>chrome</i>. 
 The whole method should therefore look like this:
 
 ```
  @Override
-    protected String getDriverConfig() {
+    protected String getDriverConfigId() {
         return "chrome";
     }
 ```
+
+6 . The ```initPages()``` method should be implemented for initialization of the page objects.
+
 
 ### Adding PageObject class
 In the page object we specify what actions we want to take on a specific page, by creating different methods. 

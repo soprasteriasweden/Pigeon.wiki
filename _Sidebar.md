@@ -1,6 +1,6 @@
 ### GET STARTED<br>
-[Getting Started](https://github.com/soprasteriasweden/Pigeon/wiki/Getting-Started)<br>
-[Writing A Test](https://github.com/soprasteriasweden/Pigeon/wiki/Creating-a-test)
+[Getting Started](https://github.com/soprasteriasweden/Pigeon/wiki)<br>
+[Writing A Test for web](https://github.com/soprasteriasweden/Pigeon/wiki/Creating-a-test-for-web)
 
 
 ### FRAMEWORK ###       
