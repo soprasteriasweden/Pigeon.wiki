@@ -399,3 +399,39 @@ As you can see the method now contains the three test steps that is required for
 We can now run this test by right-clicking anywhere in the method body, or by clicking the play button that is visible to the left of the method. 
 
 If you´ve successfully followed the above steps, the browser will open up, the driver will perform the different actions on the page, the execution of the test will end with a successful result. 
+
+### Add video recorder (optional)
+ 
+Add the following to the config.xml file:
+
+```
+<properties>
+    <property name="config.video.record" value="true"/>
+</properties>
+```
+
+VIDEO RECORDING FUNCTIONALITY IS A BETA FEATURE!
+
+IT IS UNSTABLE AND NEED MORE TESTING.
+ 
+Class with methods handling the video recording functionality. If property `config.video.record`
+is set to value "true" in config.xml-file video recording will be saved whenever a test fails.
+
+### Managing debuglevel when running tests
+ 
+Add the following to the config.xml file:
+
+```
+<properties>
+    <property name="debugLevel" value="IMAGES_FAIL"/>
+</properties>
+```
+
+* The levels available.
+     * CONSOLE       - just log out to console, nothing more. Console logging is enabled in all other options as well.
+     * DRIVERLOG     - Capture log from webdriver
+     * IMAGES_RESULT - Capture a screenshot of what was on screen when the test ended. Occurs on both pass and skip. It is the default level to set if no other level has been specified
+     * IMAGES        - Capture screenshots on all events, this includes edits to page, clicks, types, opening pages, test pass/fail.
+     * IMAGES_CLICKS - Capture screenshots on click and higher level events, this includes clicks, open pages, test pass/fail
+     * IMAGES_PAGES  - Capture screenshots on pageloads and test pass/fails
+     * IMAGES_FAIL  - Capture screenshots on pageloads and test fails
